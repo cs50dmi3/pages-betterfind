@@ -27,7 +27,7 @@ search index:
   -----------------------------------------------------------------------
   File                                Purpose
   ----------------------------------- -----------------------------------
-  `pages(1).py`                       Command-line crawler and indexer.
+  `pages.py`                       Command-line crawler and indexer.
                                       It downloads HTML pages, extracts
                                       text and links, stores them in
                                       SQLite, and provides command-line
@@ -127,13 +127,13 @@ You can use a different input filename with the `--file` option.
 Run the crawler in `index` mode:
 
 ``` bash
-python "pages(1).py" index --file url_list.txt
+python "pages.py" index --file url_list.txt
 ```
 
 The `--file` option defaults to `url_list.txt`, so this is also valid:
 
 ``` bash
-python "pages(1).py" index
+python "pages.py" index
 ```
 
 The crawler fetches the seed URLs, extracts page text and links, and
@@ -146,7 +146,7 @@ By default, the crawler processes the seed URLs only. To follow links
 discovered on those pages, enable recursion:
 
 ``` bash
-python "pages(1).py" index --file url_list.txt --recursive --max-depth 2
+python "pages.py" index --file url_list.txt --recursive --max-depth 2
 ```
 
 Depth is counted from the seed URLs:
@@ -211,7 +211,7 @@ a low worker count, and a shallow depth.
 Example with a lower worker count and a shallow recursive crawl:
 
 ``` bash
-python "pages(1).py" index \
+python "pages.py" index \
   --file url_list.txt \
   --workers 2 \
   --recursive \
@@ -236,7 +236,7 @@ http://proxy.example.net:3128
 Pass it to the crawler with:
 
 ``` bash
-python "pages(1).py" index --file url_list.txt --proxy-list proxies.txt
+python "pages.py" index --file url_list.txt --proxy-list proxies.txt
 ```
 
 A proxy is selected randomly for each request. Proxy use is optional.
@@ -294,7 +294,7 @@ run.
 Search the index with the `search` mode:
 
 ``` bash
-python "pages(1).py" search --query "machine learning"
+python "pages.py" search --query "machine learning"
 ```
 
 The command prints up to 20 matching results. Each result includes:
@@ -309,7 +309,7 @@ provide SQLite FTS5 query syntax explicitly. For example, to search for
 a phrase:
 
 ``` bash
-python "pages(1).py" search --query '"machine learning"'
+python "pages.py" search --query '"machine learning"'
 ```
 
 ### Export search results
@@ -317,7 +317,7 @@ python "pages(1).py" search --query '"machine learning"'
 Export results to JSON:
 
 ``` bash
-python "pages(1).py" search \
+python "pages.py" search \
   --query "machine learning" \
   --export results.json
 ```
@@ -325,7 +325,7 @@ python "pages(1).py" search \
 Or export them to CSV:
 
 ``` bash
-python "pages(1).py" search \
+python "pages.py" search \
   --query "machine learning" \
   --export results.csv
 ```
@@ -338,7 +338,7 @@ export extensions are supported.
 Use `list-suburls` to inspect links discovered during crawling:
 
 ``` bash
-python "pages(1).py" list-suburls
+python "pages.py" list-suburls
 ```
 
 The command prints up to the first 50 parent-to-child URL relationships.
@@ -346,13 +346,13 @@ The command prints up to the first 50 parent-to-child URL relationships.
 To export all stored relationships to JSON:
 
 ``` bash
-python "pages(1).py" list-suburls --export suburls.json
+python "pages.py" list-suburls --export suburls.json
 ```
 
 Or to CSV:
 
 ``` bash
-python "pages(1).py" list-suburls --export suburls.csv
+python "pages.py" list-suburls --export suburls.csv
 ```
 
 The export contains `parent_url` and `sub_url` fields.
@@ -418,13 +418,13 @@ For a first run:
 3.  Run a shallow crawl:
 
     ``` bash
-    python "pages(1).py" index --file url_list.txt --workers 2 --recursive --max-depth 1
+    python "pages.py" index --file url_list.txt --workers 2 --recursive --max-depth 1
     ```
 
 4.  Test the index from the command line:
 
     ``` bash
-    python "pages(1).py" search --query "your search terms"
+    python "pages.py" search --query "your search terms"
     ```
 
 5.  Start the browser interface:
@@ -481,22 +481,22 @@ and skips URLs that have already been indexed.
 python -m pip install -r requirements.txt
 
 # Index seed URLs
-python "pages(1).py" index --file url_list.txt
+python "pages.py" index --file url_list.txt
 
 # Recursively crawl to depth 2
-python "pages(1).py" index --file url_list.txt --recursive --max-depth 2
+python "pages.py" index --file url_list.txt --recursive --max-depth 2
 
 # Search from the terminal
-python "pages(1).py" search --query "machine learning"
+python "pages.py" search --query "machine learning"
 
 # Search and export results
-python "pages(1).py" search --query "machine learning" --export results.csv
+python "pages.py" search --query "machine learning" --export results.csv
 
 # List discovered links
-python "pages(1).py" list-suburls
+python "pages.py" list-suburls
 
 # Export discovered links
-python "pages(1).py" list-suburls --export suburls.json
+python "pages.py" list-suburls --export suburls.json
 
 # Launch the web interface
 python bf.py
